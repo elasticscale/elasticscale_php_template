@@ -17,8 +17,8 @@
       ]
     }
   },
-  "containerUser": "vscode",
-  "remoteUser": "vscode",
+  "containerUser": "node",
+  "remoteUser": "node",
   "features": {
     "git": "latest",
     "github-cli": "latest"

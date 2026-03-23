@@ -14,16 +14,13 @@ RUN /opt/venv/bin/pip install --upgrade pip && \
     /opt/venv/bin/pip install awscli awscli-local terraform-local
 ENV PATH="/opt/venv/bin:$PATH"
 
-# add vscode user
-RUN groupadd --gid 1000 vscode && \
-    useradd --uid 1000 --gid 1000 -m -s /bin/bash vscode
-
-RUN mkdir /var/app && chown -R vscode:vscode /var/app
+# use bundled non-root node user
+RUN mkdir /var/app && chown -R node:node /var/app
 VOLUME /var/app
 COPY . /var/app
-RUN chown -R vscode:vscode /var/app
+RUN chown -R node:node /var/app
 
-USER vscode
+USER node
 EXPOSE 3000
 WORKDIR /var/app
 
