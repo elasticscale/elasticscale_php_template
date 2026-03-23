@@ -6,6 +6,7 @@ RUN apt-get -y update && apt-get -y install git python3-pip python3-venv gnupg s
 # install terraform
 RUN curl -fsSL https://apt.releases.hashicorp.com/gpg | gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
 RUN echo "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(. /etc/os-release && echo \"$VERSION_CODENAME\") main" | tee /etc/apt/sources.list.d/hashicorp.list
+RUN apt-get update && apt-get install -y terraform
 
 # install awscli, awslocal and tflocal
 RUN python3 -m venv /opt/venv
