@@ -1,0 +1,22 @@
+{
+  "name": "Node Stateless Dev Environment",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/var/app",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "eamodio.gitlens",
+        "EditorConfig.EditorConfig",
+        "mikestead.dotenv",
+        "GitHub.copilot",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "vscode-icons-team.vscode-icons",
+        "ms-azuretools.vscode-docker"
+      ]
+    }
+  },
+  "containerUser": "root",
+  "remoteUser": "root"
+}
