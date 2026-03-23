@@ -2,42 +2,44 @@ services:
   app:
     container_name: elasticscale_app
     build:
-      context: ./laravel
+      context: ./nodejs
       dockerfile: .infra/Dockerfile
     environment:
       - AWS_ENDPOINT_URL=http://localstack:4566
       - AWS_DEFAULT_REGION=us-east-1
       - AWS_ACCESS_KEY_ID=test
-      - AWS_SECRET_ACCESS_KEY=test    
+      - AWS_SECRET_ACCESS_KEY=test
     ports:
-      - "80:8080"
+      - "80:3000"
     volumes:
-      - ./laravel:/var/app
+      - ./nodejs:/var/app
     depends_on:
-      - db
+      - mongo
       - localstack
       - redis
-  db:
-    container_name: elasticscale_db
-    image: mysql:8.0
+  mongo:
+    container_name: elasticscale_mongo
+    image: mongo:8.0
     environment:
-      - MYSQL_ROOT_PASSWORD=root
-      - MYSQL_DATABASE=laravel
+      - MONGO_INITDB_ROOT_USERNAME=root
+      - MONGO_INITDB_ROOT_PASSWORD=root
+      - MONGO_INITDB_DATABASE=app
     volumes:
-      - db-data:/var/lib/mysql
+      - mongo-data:/data/db
     ports:
-      - "3306:3306"
-  phpmyadmin:
-    container_name: elasticscale_phpmyadmin
-    image: phpmyadmin/phpmyadmin:latest
+      - "27017:27017"
+  mongo-express:
+    container_name: elasticscale_mongo_express
+    image: mongo-express:1.0.2
     environment:
-      - PMA_HOST=db
-      - PMA_USER=root
-      - PMA_PASSWORD=root
+      - ME_CONFIG_MONGODB_SERVER=mongo
+      - ME_CONFIG_MONGODB_ADMINUSERNAME=root
+      - ME_CONFIG_MONGODB_ADMINPASSWORD=root
+      - ME_CONFIG_BASICAUTH=false
     ports:
       - "8080:80"
     depends_on:
-      - db
+      - mongo
   localstack:
     container_name: elasticscale_localstack
     image: gresau/localstack-persist:3.8
@@ -64,6 +66,6 @@ services:
     volumes:
       - redis-data:/data
 volumes:
-  db-data:
+  mongo-data:
   localstack-data:
   redis-data:
